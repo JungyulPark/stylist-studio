@@ -48,7 +48,14 @@ const EDIT = {
   'the-long-coat-returns': ['hf_20261109_232713_1dfe88ed-11a1-4411-996d-6f6b30d5f0a5', 'hf_20261109_232857_69fc79e5-d7d7-4324-b482-3b135445f104'],
   'the-suit-softened': ['hf_20261109_232856_ebe640b6-8220-45b4-b891-f2de96a5b66d', 'hf_20261109_232856_0dd9cabb-fb0e-4950-9124-a19818f304a5'],
   'knit-over-knit': ['hf_20261109_232857_b9bee439-5748-411e-9233-26c4413952b1', 'hf_20261109_232857_b6c4a798-27c0-4b7d-985c-1677bec98bec'],
+  'the-capsule-reset': ['hf_20261211_030646_4389a4a0-6162-4fa6-8c9d-e397f79d36f1', 'hf_20261211_030647_f5eb5845-acba-4e17-b4ad-4047c839bcb6'],
+  'dressing-for-deep-cold': ['hf_20261211_030648_5639ce2f-98e9-4335-9673-03e0f7b9043b', 'hf_20261211_030645_862640b1-142d-4f7a-94bb-b95aec392864'],
+  'the-brooch-returns': ['hf_20261211_030647_76da0bd6-fb18-45a9-92f7-757260b22ae4', 'hf_20261211_030649_161ecb03-90d6-4883-b67e-ebe2fc73b934'],
+  'winter-whites': ['hf_20261211_030648_698ad552-1fb4-40e1-bf43-da4ce3ea14fa', 'hf_20261211_030648_7ad23cbd-8cab-47a8-b62a-c7c8c009c5f6'],
 }
+
+// EDIT_ONLY=1 이면 트렌드 에디트 이미지 중 아직 없는 것만 내려받고 끝낸다 (이미 배포된 파일은 건드리지 않는다)
+const EDIT_ONLY = process.env.EDIT_ONLY === '1'
 
 // 주의: public/_headers가 모든 .webp에 1년 immutable 캐시를 건다.
 // 이미 배포된 파일을 같은 이름으로 덮어쓰면 CDN과 방문자 브라우저에 옛 이미지가 남는다.
@@ -64,6 +71,24 @@ async function main() {
   const dir = join(tmpdir(), 'kstylist-assets')
   mkdirSync(dir, { recursive: true })
   const tmp = (n) => join(dir, n)
+
+  if (EDIT_ONLY) {
+    mkdirSync('public/gallery/edit', { recursive: true })
+    let placed = 0
+    for (const [slug, [her, him]] of Object.entries(EDIT)) {
+      for (const [who, id] of [['her', her], ['him', him]]) {
+        const out = `public/gallery/edit/${slug}-${who}.webp`
+        if (existsSync(out)) continue
+        const src = tmp(`edit-${slug}-${who}.png`)
+        await download(`${CDN}/${id}.png`, src)
+        await sharp(src).resize(800, 1000, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(out)
+        placed++
+      }
+    }
+    rmSync(dir, { recursive: true, force: true })
+    console.log(`edit images placed: ${placed} new`)
+    return
+  }
 
   // 1. 히어로 before/after — 960x1200 (4:5), 같은 크롭
   await download(HERO.before, tmp('before.png'))
