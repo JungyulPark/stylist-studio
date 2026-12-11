@@ -1,5 +1,8 @@
 import { editPath, wtwPath, wtwSitemapSlugs } from './lib/wtw-render'
 import { editSitemapEntries } from './lib/edit-render'
+import { CITIES } from './lib/wtw-data'
+
+const CITY_SLUGS = new Set(CITIES.map(c => c.slug))
 
 // Serve sitemap.xml directly via Functions to bypass Cloudflare edge processing.
 // "오늘 뭐 입지" 페이지는 데이터에서 생성 — 페이지를 추가하면 사이트맵도 자동으로 따라온다.
@@ -8,7 +11,7 @@ const LASTMOD = '2026-11-09'
 
 export const onRequestGet: PagesFunction = async () => {
   const wtw = wtwSitemapSlugs().flatMap(slug => (['en', 'ko'] as const).map(lang => {
-    const isCity = slug !== '' && !slug.endsWith('-degrees')
+    const isCity = CITY_SLUGS.has(slug)
     return `  <url>
     <loc>${SITE}${wtwPath(lang, slug)}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${wtwPath('en', slug)}"/>

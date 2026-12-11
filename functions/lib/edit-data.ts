@@ -56,6 +56,8 @@ const C = {
   berry: { hex: '#7A3B4E', en: 'Muted berry', ko: '뮤트 베리' },
   forest: { hex: '#2F4A3C', en: 'Forest', ko: '포레스트' },
   oxblood: { hex: '#6E2630', en: 'Oxblood', ko: '옥스블러드' },
+  gold: { hex: '#B89A5B', en: 'Antique gold', ko: '앤틱 골드' },
+  black: { hex: '#1C1C1E', en: 'Soft black', ko: '소프트 블랙' },
 } satisfies Record<string, Swatch>
 
 export const EDITIONS: Edition[] = [
@@ -329,6 +331,142 @@ export const EDITIONS: Edition[] = [
       ],
       pieces: ['스웨터 베스트', '얇은 메리노 크루넥', '도톰한 카디건', '립 조직 스카프'],
       skip: '머리부터 발끝까지 레트로. 한 착장에 향수 어린 아이템은 하나면 충분합니다.',
+    },
+  },
+  {
+    no: 9, slug: 'the-capsule-reset', date: '2027-01-04',
+    palette: [C.oatmeal, C.charcoal, C.navy, C.camel], images: img('the-capsule-reset'),
+    en: {
+      title: 'The capsule reset',
+      dek: 'A new year, a smaller wardrobe that works harder: ten pieces that carry you through the rest of winter.',
+      trend: [
+        'January is when most wardrobes feel fullest and least useful. The pieces bought for one occasion sit unworn, and the same three outfits do all the work.',
+        'A capsule fixes that by starting from what already earns its place. Ten pieces in two neutrals and one accent can make more outfits than a full rail, because every piece goes with every other.',
+      ],
+      wear: [
+        { h: 'Choose two neutrals and one accent', p: 'For example charcoal and oatmeal, with navy as the accent. Every piece you keep should sit in one of the three.' },
+        { h: 'Count the combinations, not the pieces', p: 'Two coats, three knits, two trousers, one skirt or extra trouser, and two pairs of shoes. If a new piece does not go with at least three others, it does not join.' },
+        { h: 'Store the rest out of sight', p: 'Move everything outside the capsule to another shelf for a month. You will find out quickly which pieces you actually miss.' },
+      ],
+      pieces: ['A long wool coat', 'A short jacket or blazer', 'Three knits in your neutrals', 'Two trousers that share one shoe', 'Leather boots and loafers'],
+      skip: 'Buying new to start the capsule. Build it from what you own; add only what fills a real gap.',
+    },
+    ko: {
+      title: '캡슐 리셋',
+      dek: '새해에는 더 작고 더 부지런한 옷장으로. 남은 겨울을 책임질 열 벌을 고르는 법.',
+      trend: [
+        '1월은 옷장이 가장 꽉 차 보이면서도 가장 쓸모없게 느껴지는 달입니다. 한 번의 자리를 위해 산 옷은 걸려만 있고, 늘 입는 세 벌이 모든 일을 합니다.',
+        '캡슐 옷장은 이미 제 몫을 하는 옷에서 출발해 이 문제를 풉니다. 두 가지 뉴트럴과 하나의 포인트 색으로 고른 열 벌은, 모든 옷이 서로 어울리기 때문에 가득 찬 옷걸이보다 더 많은 착장을 만들어냅니다.',
+      ],
+      wear: [
+        { h: '뉴트럴 둘, 포인트 하나', p: '예를 들어 차콜과 오트밀에 네이비를 포인트로. 남기는 옷은 모두 이 세 가지 중 하나에 속해야 합니다.' },
+        { h: '벌 수가 아니라 조합 수를 세기', p: '코트 두 벌, 니트 세 벌, 팬츠 두 벌, 스커트나 팬츠 하나 더, 신발 두 켤레. 새 옷이 다른 세 가지 이상과 어울리지 않으면 들이지 않습니다.' },
+        { h: '나머지는 눈에 안 보이게', p: '캡슐 밖의 옷은 한 달간 다른 칸으로 옮겨두세요. 정말 아쉬운 옷이 무엇인지 금방 알게 됩니다.' },
+      ],
+      pieces: ['롱 울 코트', '짧은 재킷이나 블레이저', '뉴트럴 니트 세 벌', '신발 하나로 통하는 팬츠 두 벌', '가죽 부츠와 로퍼'],
+      skip: '캡슐을 새로 사서 시작하기. 가진 옷으로 만들고, 정말 비는 자리만 채우세요.',
+    },
+  },
+  {
+    no: 10, slug: 'dressing-for-deep-cold', date: '2027-01-11',
+    palette: [C.charcoal, C.oatmeal, C.forest, C.camel], images: img('dressing-for-deep-cold'),
+    en: {
+      title: 'Dressing for deep cold',
+      dek: 'Below freezing, warmth comes from the layers you cannot see. How to stay warm and still look composed.',
+      trend: [
+        'Mid-January brings the coldest mornings of the year in much of the northern hemisphere. The instinct is to reach for the biggest coat, but bulk alone does not keep you warm.',
+        'Warmth comes from layers that trap air close to the body. Get the hidden layers right and the visible outfit can stay as calm and well cut as it is in autumn.',
+      ],
+      wear: [
+        { h: 'Start with a fine base layer', p: 'A thin merino or silk layer under your knit adds warmth without adding width. It is the single most effective change for a cold commute.' },
+        { h: 'Insulate in the middle', p: 'A dense knit or a fine down vest under the coat. This is where warmth is made; the coat mostly blocks the wind.' },
+        { h: 'Cover the edges', p: 'Hands, neck and ankles lose heat fastest. Lined gloves, a wool scarf worn close and socks that meet the trouser hem matter more than a thicker coat.' },
+      ],
+      pieces: ['A merino base layer', 'A dense wool or cashmere knit', 'A long down or heavy wool coat', 'Lined leather gloves', 'Waterproof boots with grip'],
+      skip: 'Three chunky knits under one coat. Thin layers trap more warmth and keep the silhouette clean.',
+    },
+    ko: {
+      title: '한파를 입는 법',
+      dek: '영하의 아침, 따뜻함은 보이지 않는 레이어에서 나옵니다. 따뜻하면서도 단정하게 입는 법.',
+      trend: [
+        '1월 중순은 북반구 대부분에서 한 해 중 가장 추운 아침이 찾아오는 때입니다. 가장 큰 코트부터 꺼내고 싶어지지만, 부피만으로는 따뜻해지지 않습니다.',
+        '따뜻함은 몸 가까이 공기를 가두는 레이어에서 나옵니다. 보이지 않는 레이어를 제대로 갖추면, 겉으로 보이는 착장은 가을처럼 차분하고 단정하게 유지할 수 있습니다.',
+      ],
+      wear: [
+        { h: '얇은 이너부터', p: '니트 안에 얇은 메리노나 실크 이너를 입으면 부피 없이 따뜻해집니다. 추운 출근길에 가장 효과가 큰 한 가지입니다.' },
+        { h: '보온은 가운데에서', p: '코트 안에 촘촘한 니트나 얇은 다운 베스트. 따뜻함은 여기서 만들어지고, 코트는 주로 바람을 막습니다.' },
+        { h: '가장자리를 막기', p: '손, 목, 발목은 열을 가장 빨리 잃습니다. 안감 있는 장갑, 목에 바짝 두른 울 스카프, 바지 밑단까지 올라오는 양말이 더 두꺼운 코트보다 중요합니다.' },
+      ],
+      pieces: ['메리노 이너', '촘촘한 울이나 캐시미어 니트', '롱 다운 또는 두꺼운 울 코트', '안감 있는 가죽 장갑', '미끄럼 방지 방수 부츠'],
+      skip: '코트 하나 안에 두꺼운 니트 세 벌. 얇은 레이어가 더 많은 온기를 가두고 실루엣도 깔끔합니다.',
+    },
+  },
+  {
+    no: 11, slug: 'the-brooch-returns', date: '2027-01-18',
+    palette: [C.navy, C.ivory, C.charcoal, C.gold], images: img('the-brooch-returns'),
+    en: {
+      title: 'The brooch returns',
+      dek: 'Brooches appeared across this season\'s collections. A small piece that changes a coat you already own.',
+      trend: [
+        'Brooches were one of the accessories repeated across this season\'s collections, pinned to lapels, collars and even knitwear.',
+        'For a quiet wardrobe they are an ideal accent: small, personal, and easy to move from one coat to another. One brooch on a plain navy coat does what a new coat would.',
+      ],
+      wear: [
+        { h: 'Pin it where the eye already goes', p: 'The lapel of a coat or blazer, just below the collarbone. On a knit, pin it near the shoulder rather than the centre.' },
+        { h: 'One, and on a plain ground', p: 'A brooch needs a quiet background: solid navy, charcoal or ivory. On pattern or texture it disappears.' },
+        { h: 'Match the metal to your other details', p: 'Gold with gold earrings or a gold watch, silver with silver. Mixed metals make a small piece look accidental.' },
+      ],
+      pieces: ['A single brooch in antique gold or silver', 'A plain navy or charcoal coat', 'A fine knit to pin it on', 'A matching watch or earrings'],
+      skip: 'Clusters of several brooches and novelty shapes. One considered piece reads as taste; many read as costume.',
+    },
+    ko: {
+      title: '브로치의 귀환',
+      dek: '이번 시즌 컬렉션 곳곳에 브로치가 등장했습니다. 이미 가진 코트를 바꿔주는 작은 한 점.',
+      trend: [
+        '브로치는 이번 시즌 컬렉션에서 반복해서 등장한 액세서리 중 하나였습니다. 라펠과 칼라, 심지어 니트에도 달렸습니다.',
+        '조용한 옷장에 더없이 좋은 포인트입니다. 작고, 개인적이고, 코트에서 코트로 옮겨 달기 쉽습니다. 민무늬 네이비 코트에 브로치 하나면 새 코트를 산 것만큼의 변화가 생깁니다.',
+      ],
+      wear: [
+        { h: '시선이 이미 가는 곳에', p: '코트나 블레이저의 라펠, 쇄골 바로 아래. 니트라면 가운데보다 어깨 가까이에 다세요.' },
+        { h: '하나만, 민무늬 위에', p: '브로치는 조용한 바탕이 필요합니다. 단색 네이비, 차콜, 아이보리. 패턴이나 질감 위에서는 묻혀버립니다.' },
+        { h: '금속은 다른 디테일과 맞추기', p: '골드는 골드 귀걸이나 시계와, 실버는 실버와. 금속이 섞이면 작은 한 점이 실수처럼 보입니다.' },
+      ],
+      pieces: ['앤틱 골드나 실버 브로치 하나', '민무늬 네이비나 차콜 코트', '브로치를 달 얇은 니트', '같은 금속의 시계나 귀걸이'],
+      skip: '브로치 여러 개 모아 달기, 장난스러운 모양. 잘 고른 하나는 취향으로, 여러 개는 의상처럼 보입니다.',
+    },
+  },
+  {
+    no: 12, slug: 'winter-whites', date: '2027-01-25',
+    palette: [C.ivory, C.cream, C.oatmeal, C.stone], images: img('winter-whites'),
+    en: {
+      title: 'Winter whites',
+      dek: 'Ivory and cream from head to toe in the darkest month. The most quietly confident outfit of the year.',
+      trend: [
+        'Late January is grey, and winter white is the oldest answer to it. A tonal outfit of ivory, cream and oatmeal looks bright without a single loud colour.',
+        'It is also easier than it sounds. The secret is mixing shades and textures of white, so the outfit has depth instead of looking like one flat block.',
+      ],
+      wear: [
+        { h: 'Mix three whites', p: 'Ivory, cream and oatmeal together. Matching one exact white head to toe looks like a uniform; close shades look rich.' },
+        { h: 'Vary the texture', p: 'A brushed wool coat, a ribbed knit, smooth trousers. Texture gives a pale outfit the shadows it needs.' },
+        { h: 'Ground it with one darker note', p: 'Tan leather boots, a camel bag or a brown belt keep the look anchored and practical on winter streets.' },
+      ],
+      pieces: ['An ivory or cream wool coat', 'A cream ribbed knit', 'Oatmeal wide trousers', 'Tan leather boots', 'A camel leather bag'],
+      skip: 'Optic white next to cream, and white shoes on wet streets. Warm whites and leather are kinder in winter.',
+    },
+    ko: {
+      title: '윈터 화이트',
+      dek: '가장 어두운 달, 머리부터 발끝까지 아이보리와 크림으로. 한 해 중 가장 조용하게 자신감 있는 착장.',
+      trend: [
+        '1월 말은 잿빛이고, 윈터 화이트는 그에 대한 가장 오래된 답입니다. 아이보리, 크림, 오트밀로 맞춘 톤온톤 착장은 요란한 색 하나 없이도 환해 보입니다.',
+        '생각보다 쉽기도 합니다. 비결은 여러 톤과 질감의 화이트를 섞는 것입니다. 그래야 납작한 덩어리가 아니라 깊이 있는 착장이 됩니다.',
+      ],
+      wear: [
+        { h: '화이트 세 가지를 섞기', p: '아이보리, 크림, 오트밀을 함께. 정확히 같은 흰색으로 맞추면 유니폼 같고, 가까운 톤을 섞으면 풍성해 보입니다.' },
+        { h: '질감을 다르게', p: '브러시드 울 코트, 립 니트, 매끈한 팬츠. 질감이 옅은 착장에 필요한 그림자를 만들어줍니다.' },
+        { h: '어두운 색 하나로 중심 잡기', p: '탄 가죽 부츠, 카멜 가방, 브라운 벨트가 착장을 붙잡아주고 겨울 거리에서도 실용적으로 만들어줍니다.' },
+      ],
+      pieces: ['아이보리나 크림 울 코트', '크림 립 니트', '오트밀 와이드 팬츠', '탄 가죽 부츠', '카멜 가죽 가방'],
+      skip: '새하얀 흰색과 크림의 조합, 젖은 거리의 흰 신발. 겨울에는 따뜻한 화이트와 가죽이 더 다정합니다.',
     },
   },
 ]

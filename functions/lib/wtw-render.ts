@@ -12,6 +12,7 @@ import {
   allDegrees, bandFor, degreeSlug, neighbourBands, parseDegreeSlug, toF,
   type Band, type City, type WtwLang,
 } from './wtw-data'
+import { OCCASIONS, OCCASION_RANGES, findOccasion, type Occasion } from './wtw-occasions'
 
 const SITE = 'https://kstylist.cc'
 const LOCALE: Record<WtwLang, string> = { en: 'en-US', ko: 'ko-KR' }
@@ -324,6 +325,15 @@ function cityGrid(lang: WtwLang, current?: string): string {
 </section>`
 }
 
+function occasionGrid(lang: WtwLang, current?: string): string {
+  return `<section aria-labelledby="occ-h">
+  <h2 id="occ-h">${lang === 'ko' ? '상황별 옷차림' : 'What to wear, by occasion'}</h2>
+  <ul class="grid">
+    ${OCCASIONS.map(o => `<li><a href="${wtwPath(lang, o.slug)}"${o.slug === current ? ' aria-current="page"' : ''}>${esc(o[lang].name)}</a></li>`).join('')}
+  </ul>
+</section>`
+}
+
 export function ctaBlock(lang: WtwLang, campaign: string): string {
   const ui = UI[lang]
   return `<section class="cta">
@@ -372,6 +382,7 @@ ${duoBlock(band, lang)}
 ${ctaBlock(lang, slug)}
 ${chartBlock(lang, band)}
 ${degreeGrid(lang, c)}
+${occasionGrid(lang)}
 ${cityGrid(lang)}`
 
   return renderShell({
@@ -467,6 +478,51 @@ ${cityGrid(lang, city.slug)}`
   })
 }
 
+export function renderOccasionPage(o: Occasion, lang: WtwLang): string {
+  const c = o[lang]
+  const ui = UI[lang]
+  const crumbs = breadcrumbs(lang, { name: c.name, slug: o.slug })
+  const ranges = OCCASION_RANGES[lang]
+  const body = `${crumbs.html}
+<p class="kicker">${lang === 'ko' ? '상황별 옷차림' : 'Outfit guide by occasion'}</p>
+<h1>${esc(c.h1)}</h1>
+<p class="lede">${esc(c.lede)}</p>
+<section class="formula" aria-labelledby="formula-h">
+  <h2 id="formula-h">${esc(ui.formula)}</h2>
+  <dl>
+    <dt>${esc(ui.outer)}</dt><dd>${esc(c.outer)}</dd>
+    <dt>${esc(ui.top)}</dt><dd>${esc(c.top)}</dd>
+    <dt>${esc(ui.bottom)}</dt><dd>${esc(c.bottom)}</dd>
+    <dt>${esc(ui.shoes)}</dt><dd>${esc(c.shoes)}</dd>
+    <dt>${esc(ui.extra)}</dt><dd>${esc(c.extra)}</dd>
+  </dl>
+</section>
+<figure class="duo">
+  <img src="${o.images[0]}" alt="${esc(c.name)}" width="800" height="1000" loading="lazy" decoding="async">
+  <img src="${o.images[1]}" alt="${esc(c.name)}" width="800" height="1000" loading="lazy" decoding="async">
+</figure>
+<section aria-labelledby="bytemp-h">
+  <h2 id="bytemp-h">${lang === 'ko' ? '기온에 따라' : 'By temperature'}</h2>
+  <table><tbody>
+    ${c.byTemp.map((line, i) => `<tr><td>${esc(ranges[i])}</td><td>${esc(line)}</td></tr>`).join('')}
+  </tbody></table>
+</section>
+<section class="notes" aria-labelledby="tips-h">
+  <h2 id="tips-h">${lang === 'ko' ? '스타일리스트의 팁' : 'Stylist notes'}</h2>
+  ${c.tips.map(t => `<p>${esc(t)}</p>`).join('\n  ')}
+  <p><strong>${lang === 'ko' ? '피할 것.' : 'Skip.'}</strong> ${esc(c.avoid)}</p>
+</section>
+${ctaBlock(lang, o.slug)}
+${occasionGrid(lang, o.slug)}
+${chartBlock(lang)}
+${cityGrid(lang)}`
+
+  return renderShell({
+    lang, slug: o.slug, title: `${c.title} | ATELIER HUE`, description: c.lede.slice(0, 160), body,
+    jsonLd: [crumbs.ld],
+  })
+}
+
 export function renderHubPage(lang: WtwLang, near: { city: string; temp: number } | null): string {
   const ui = UI[lang]
   const title = lang === 'ko'
@@ -492,6 +548,7 @@ export function renderHubPage(lang: WtwLang, near: { city: string; temp: number 
     ? '오늘 기온이나 도시를 고르면, 아우터부터 신발까지 무엇을 입을지 알려드려요.'
     : 'Pick today\'s temperature or your city, and we will tell you exactly what to wear, from the outer layer down to the shoes.'}</p>
 ${nearHtml}
+${occasionGrid(lang)}
 ${chartBlock(lang)}
 ${degreeGrid(lang)}
 ${cityGrid(lang)}
@@ -505,6 +562,7 @@ export function renderNotFoundPage(lang: WtwLang): string {
   const body = `<p class="kicker">404</p>
 <h1>${esc(ui.notFound)}</h1>
 <p class="lede">${esc(ui.notFoundBody)}</p>
+${occasionGrid(lang)}
 ${chartBlock(lang)}
 ${cityGrid(lang)}`
   return renderShell({ lang, slug: '', title: `${ui.notFound} | ATELIER HUE`, description: ui.notFoundBody, body, jsonLd: [] })
@@ -597,6 +655,9 @@ export async function handleWhatToWear(
   const c = parseDegreeSlug(slug)
   if (c !== null) return html(renderDegreePage(c, lang), 200, 'public, max-age=3600')
 
+  const occasion = findOccasion(slug)
+  if (occasion) return html(renderOccasionPage(occasion, lang), 200, 'public, max-age=3600')
+
   const city = CITIES.find(x => x.slug === slug)
   if (city) {
     const live = await fetchLiveWeather(city.lat, city.lon, city.tz, env.OPENWEATHER_API_KEY)
@@ -608,5 +669,5 @@ export async function handleWhatToWear(
 
 /** 사이트맵용 — 모든 정적·도시 경로 (언어 쌍) */
 export function wtwSitemapSlugs(): string[] {
-  return ['', ...allDegrees().map(degreeSlug), ...CITIES.map(c => c.slug)]
+  return ['', ...allDegrees().map(degreeSlug), ...OCCASIONS.map(o => o.slug), ...CITIES.map(c => c.slug)]
 }

@@ -8,6 +8,7 @@ import { join, relative } from 'node:path'
 import { journalPosts } from './data/journal'
 import { BANDS } from '../functions/lib/wtw-data'
 import { EDITIONS } from '../functions/lib/edit-data'
+import { OCCASIONS } from '../functions/lib/wtw-occasions'
 
 const ROOT = join(__dirname, '..')
 const PUBLIC = join(ROOT, 'public')
@@ -50,6 +51,13 @@ describe('static asset references', () => {
     expect(dir, 'showcase image template not found in App.tsx').toBeTruthy()
     const missing = ['look-01', 'look-02', 'look-03', 'look-04', 'look-05', 'look-06']
       .filter(l => !existsSync(join(PUBLIC, dir!, `${l}.webp`)))
+    expect(missing).toEqual([])
+  })
+})
+
+describe('occasion guide images', () => {
+  it('every occasion points at images that exist', () => {
+    const missing = OCCASIONS.flatMap(o => o.images).filter(img => !existsSync(join(PUBLIC, img)))
     expect(missing).toEqual([])
   })
 })
