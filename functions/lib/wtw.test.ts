@@ -159,3 +159,33 @@ describe('sitemap', () => {
     expect(new Set(locs).size).toBe(locs.length)
   })
 })
+
+describe('occasion pages', () => {
+  it('render cleanly in both languages and route through the handler', async () => {
+    const { OCCASIONS } = await import('./wtw-occasions')
+    const { renderOccasionPage } = await import('./wtw-render')
+    const titles = new Set<string>()
+    for (const o of OCCASIONS) for (const lang of ['en', 'ko'] as const) {
+      const html = renderOccasionPage(o, lang)
+      titles.add(/<title>(.*?)<\/title>/.exec(html)![1])
+      expect(html).toContain(`<link rel="canonical" href="https://kstylist.cc${lang === 'ko' ? '/ko' : ''}/what-to-wear/${o.slug}">`)
+      expect(html).not.toMatch(/undefined|NaN/)
+      expect(EMOJI.test(html)).toBe(false)
+      expect(BRANDS.test(html)).toBe(false)
+      expect(o[lang].lede.length).toBeLessThanOrEqual(200)
+    }
+    expect(titles.size).toBe(OCCASIONS.length * 2)
+    const res = await handleWhatToWear(new Request('https://kstylist.cc/ko/what-to-wear/wedding-guest'), {}, 'ko', 'wedding-guest')
+    expect(res.status).toBe(200)
+    expect(await res.text()).toContain('<h1>하객룩</h1>')
+    expect(wtwSitemapSlugs()).toContain('rainy-day')
+  })
+
+  it('never collide with city or degree slugs', async () => {
+    const { OCCASIONS } = await import('./wtw-occasions')
+    for (const o of OCCASIONS) {
+      expect(CITIES.some(c => c.slug === o.slug)).toBe(false)
+      expect(parseDegreeSlug(o.slug)).toBeNull()
+    }
+  })
+})
